@@ -77,6 +77,18 @@ describe('ColumnView.Preview', function () {
       }
     });
 
+    it('should expose each label/value pair with term/definition roles so static text is readable (WCAG 1.3.2)', function () {
+      const el = helpers.build(window.__html__['ColumnView.Preview.content.html']);
+      const elements = el.querySelectorAll('coral-columnview-preview-label + coral-columnview-preview-value');
+      expect(elements.length).to.be.above(0);
+      for (let i = 0 ; i < elements.length ; i++) {
+        const label = elements[i].previousElementSibling;
+        expect(label.getAttribute('role')).to.equal('term');
+        expect(elements[i].getAttribute('role')).to.equal('definition');
+        expect(elements[i].getAttribute('aria-labelledby')).to.equal(label.id);
+      }
+    });
+
     it('should identify each horizontal separator', function () {
       const el = helpers.build(window.__html__['ColumnView.Preview.content.html']);
       const elements = el.querySelectorAll('coral-columnview-preview-separator');

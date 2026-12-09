@@ -105,6 +105,17 @@ const ColumnViewPreview = Decorator(class extends BaseComponent(HTMLElement) {
       elementLabel = element.previousElementSibling;
       elementLabel.id = elementLabel.id || commons.getUID();
 
+      if (!elementLabel.hasAttribute('role')) {
+        elementLabel.setAttribute('role', 'term');
+      }
+      
+      if (!element.hasAttribute('role')) {
+        element.setAttribute('role', 'definition');
+      }
+      if (!element.hasAttribute('aria-labelledby')) {
+        element.setAttribute('aria-labelledby', elementLabel.id);  
+      }
+
       // force ChromeVox to read value of textbox
       if (window.cvox) {
         element.setAttribute('aria-valuetext', element.textContent);
